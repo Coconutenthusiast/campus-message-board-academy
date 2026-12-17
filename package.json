@@ -1,0 +1,30 @@
+{
+  "name": "campus-message-board-academy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "校园留言板：网站搭建学习与实操模拟平台",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "node scripts/build-single.mjs",
+    "preview": "vite preview",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:offline": "node tests/offline.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.49.1",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.7"
+  }
+}

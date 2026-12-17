@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="校园留言板全栈版：Node.js + SQLite，留言写入磁盘并持久保存。" />
+    <title>校园留言板 · 全栈版</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="demo-banner" role="note">
+      <p>
+        <strong>第 7 课成品示例</strong>
+        这是课程最后得到的留言板，<b>不是学习平台</b>。学习平台请在项目根目录运行
+        <code>start-platform.ps1</code>，再打开
+        <a href="http://localhost:5173" target="_blank" rel="noreferrer">http://localhost:5173</a>。
+      </p>
+    </div>
+
+    <header class="site-header">
+      <p class="eyebrow">校园留言板 · 全栈版</p>
+      <div class="header-row">
+        <div>
+          <h1>把想说的话，留在这里。</h1>
+          <p class="intro">这个页面连接真实的 Node.js 接口，留言会写入 SQLite 文件，刷新和重启都不会丢。</p>
+        </div>
+        <span class="server-badge"><span class="live-dot"></span> 真实后端已连接</span>
+      </div>
+    </header>
+
+    <main class="board">
+      <section class="messages" aria-labelledby="messages-title">
+        <div class="section-heading">
+          <h2 id="messages-title">最新留言</h2>
+          <span id="message-count" class="message-count">读取中…</span>
+        </div>
+        <p id="list-status" class="list-status" role="status" aria-live="polite"></p>
+        <ul id="message-list" class="message-list" aria-live="polite"></ul>
+      </section>
+
+      <form id="message-form" class="message-form" novalidate>
+        <h2>写一条留言</h2>
+        <label for="name-input">昵称（选填）</label>
+        <input id="name-input" name="name" type="text" maxlength="40" placeholder="匿名同学" autocomplete="nickname" />
+
+        <label for="message-input">留言内容</label>
+        <textarea
+          id="message-input"
+          name="content"
+          rows="5"
+          maxlength="200"
+          placeholder="写点什么…（最多 200 字）"
+        ></textarea>
+        <div class="form-meta">
+          <span id="char-count">0 / 200</span>
+          <span class="form-tip" id="form-tip" role="status" aria-live="polite"></span>
+        </div>
+        <button type="submit" id="submit-button">发布留言</button>
+        <p class="form-note">后端会再次校验内容是否为空、是否超过 200 字，前端提示不能替代后端校验。</p>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <span>Node.js + SQLite · 零第三方依赖</span>
+      <span>数据保存在 data/messages.db</span>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
