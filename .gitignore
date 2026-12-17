@@ -14,5 +14,6 @@ examples/**/data/
 # 本地环境与系统文件
 .env
 .env.*
+.trae/
 .DS_Store
 Thumbs.db
